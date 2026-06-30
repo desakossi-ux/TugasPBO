@@ -4,6 +4,8 @@
  */
 package nilaimahasiswa;
 
+import view.Dashboard;
+
 /**
  *
  * @author OSSI
@@ -14,7 +16,8 @@ public class NilaiMahasiswa {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        new InputNilai().setVisible(true);
+        new Dashboard().setVisible(true);
+        System.out.print("hello word");
     }
     
 }

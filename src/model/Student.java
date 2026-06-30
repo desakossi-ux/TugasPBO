@@ -2,20 +2,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package nilaimahasiswa;
+package model;
+
 import java.util.ArrayList;
 
 /**
  *
  * @author OSSI
  */
-class Student extends Person {
+public class Student extends Person {
     
     private String nim;
     private String studyProgram;
     private ArrayList<KRS> krsList;
     
-    public Student(String idCard, String name, String nim, String studyProgram) {
+    public Student(String idCard, String name, 
+            String nim, String studyProgram) {
         
         super(idCard, name);
         

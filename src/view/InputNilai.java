@@ -2,7 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package nilaimahasiswa;
+package view;
+import model.Student;
+import model.Lecturer;
+import model.KRS;
+import model.Course;
 import java.util.ArrayList;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -27,29 +31,29 @@ public class InputNilai extends javax.swing.JFrame {
     Student selecttedStudent;
     Course selecttedCourse;
     KRS krs;
-    Lecturer selecttedlecturer;
+    Lecturer selecttedLecturer;
     
     public InputNilai() {
         initComponents();
-        listMahasiswa.add(new Student("2515101019","Ossi","001", "Ilmu Komputer"));
-        listMahasiswa.add(new Student("2515101020","Jeno","002", "Sistem Informasi"));
-        listMahasiswa.add(new Student("2515101019","Arvelia","003", "PTI"));
-        listMK.add(new Course("015", "PBO", 3, 2));
-        listMK.add(new Course("016", "Komunikasi Data", 3, 2));
-        listMK.add(new Course("017", "Algoritma", 3, 2));
-        listMK.add(new Course("018", "Kalkulus", 3, 2));
-        listLecturer.add(new Lecturer("2515101030", "Agus Seputra", "001", "PBO"));
-        listLecturer.add(new Lecturer("2515101031", "Wahyu Wijaya", "002", "Komunikasi Data"));
-        listLecturer.add(new Lecturer("2515101032", "Ketut Purna", "003", "Algoritma"));
-        listLecturer.add(new Lecturer("2515101033", "Wayan Marti", "004", "Kalkulus"));
+        listMahasiswa.add(new Student("001","Ossi","019", "Ilmu Komputer"));
+        listMahasiswa.add(new Student("002","Jeno","020", "Sistem Informasi"));
+        listMahasiswa.add(new Student("003","Arvelia","021", "PTI"));
+        listMK.add(new Course("015", "PBO", 3));
+        listMK.add(new Course("016", "Komunikasi Data", 2));
+        listMK.add(new Course("017", "Algoritma", 2));
+        listMK.add(new Course("018", "Kalkulus", 3));
+        listLecturer.add(new Lecturer("030", "Agus Seputra", "001", "PBO"));
+        listLecturer.add(new Lecturer("031", "Wahyu Wijaya", "002", "Komunikasi Data"));
+        listLecturer.add(new Lecturer("032", "Ketut Purna", "003", "Algoritma"));
+        listLecturer.add(new Lecturer("033", "Wayan Marti", "004", "Kalkulus"));
+        for (Lecturer lecturer : listLecturer) {
+            comboModelLecturer.addElement(lecturer);
+        }
         for (Student student : listMahasiswa) {
             comboModelMhs.addElement(student);
         }
         for (Course course : listMK) {
             comboModelCourse.addElement(course);
-        }
-        for (Lecturer lecturer : listLecturer) {
-            comboModelLecturer.addElement(lecturer);
         }
     }
 
@@ -260,10 +264,13 @@ public class InputNilai extends javax.swing.JFrame {
 
             },
             new String [] {
-                "NIM", "NAMA", "MataKuliah", "SKS", "Nilai"
+                "NIM", "Nama", "Mata Kuliah", "Dosen", "Nilai"
             }
         ));
         jScrollPane1.setViewportView(jTableNilai);
+        if (jTableNilai.getColumnModel().getColumnCount() > 0) {
+            jTableNilai.getColumnModel().getColumn(4).setResizable(false);
+        }
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -294,9 +301,9 @@ public class InputNilai extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 253, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(19, 19, 19))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(43, Short.MAX_VALUE))
         );
 
         pack();
@@ -316,15 +323,32 @@ public class InputNilai extends javax.swing.JFrame {
 
     private void jButtonAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAddActionPerformed
         // TODO add your handling code here:
-        setKRS();
-        if (selecttedStudent != null && krs != null){
-            selecttedStudent.addKRS(krs);
-            
-            DefaultTableModel model = (DefaultTableModel) jTableNilai.getModel();
-            model.addRow(new Object[]{
-                selecttedStudent.getName(), selecttedStudent.getNim(), krs.getCourse().getCourseName(), krs.getCourse().getSKS(), krs.getGrade(), selecttedlecturer.getName(), selecttedlecturer.getExpertise()
-            });
+        if(selecttedStudent == null || selecttedCourse == null || selecttedLecturer == null){
+            javax.swing.JOptionPane.showMessageDialog(this, "Lengkapi data terlebih dahulu!");
+            return;
         }
+        
+        if(jTextFieldNilaiSikap.getText().isEmpty()
+                || jTextFieldNilaiUTS.getText().isEmpty()
+                || jTextFieldNilaiUAS.getText().isEmpty()){
+            
+            javax.swing.JOptionPane.showMessageDialog(this, "Masukkan semua nilai!");
+            return;
+        }
+        
+        setKRS();
+
+        selecttedStudent.addKRS(krs);
+
+        DefaultTableModel model = (DefaultTableModel) jTableNilai.getModel();
+
+        model.addRow(new Object[]{
+            selecttedStudent.getNim(),
+            selecttedStudent.getName(),
+            krs.getCourse().getCourseName(),
+            krs.getLecturer().getName(),
+            krs.getGrade()
+        });
     }//GEN-LAST:event_jButtonAddActionPerformed
 
     private void jComboBoxMKActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxMKActionPerformed
@@ -337,7 +361,16 @@ public class InputNilai extends javax.swing.JFrame {
 
     private void jComboBoxSMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxSMActionPerformed
         // TODO add your handling code here:
-        setKRS();
+        if(selecttedStudent != null &&
+            selecttedCourse != null &&
+            selecttedLecturer != null &&
+            !jTextFieldNilaiSikap.getText().isEmpty() &&
+            !jTextFieldNilaiUTS.getText().isEmpty() &&
+            !jTextFieldNilaiUAS.getText().isEmpty()) {
+            
+            setKRS();
+            jLabelHuruf.setText(krs.getGrade());
+        }
     }//GEN-LAST:event_jComboBoxSMActionPerformed
 
     private void jTextFieldNilaiUTSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldNilaiUTSActionPerformed
@@ -346,15 +379,15 @@ public class InputNilai extends javax.swing.JFrame {
 
     private void jComboBoxLecturerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxLecturerActionPerformed
         // TODO add your handling code here:
-        this.selecttedlecturer=(Lecturer) jComboBoxLecturer.getSelectedItem();
+        this.selecttedLecturer=(Lecturer) jComboBoxLecturer.getSelectedItem();
     }//GEN-LAST:event_jComboBoxLecturerActionPerformed
     private void setKRS() {
         int uas= Integer.parseInt(jTextFieldNilaiUAS.getText());
         int uts= Integer.parseInt(jTextFieldNilaiUTS.getText());
         int sikap= Integer.parseInt(jTextFieldNilaiSikap.getText());
         double rataRata = (uas + uts + sikap) / 3.0;
-        this.krs=new KRS(selecttedCourse, rataRata);
-        this.krs.setLecturer(selecttedlecturer);
+        this.krs = new KRS(selecttedStudent, selecttedCourse, selecttedLecturer, rataRata);
+        this.krs.setLecturer(selecttedLecturer);
         this.krs.setSemester(jComboBoxSM.getSelectedIndex());
     }
     /**
